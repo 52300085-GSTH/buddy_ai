@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Material {
+  id        Int      @id @default(autoincrement())
+  name      String
+  size      String
+  status    String
+  type      String
+  added     String
+  desc      String
+  imgSrc    String?
+  content   String?
+  createdAt DateTime @default(now())
+}
+
+model Gap {
+  id        Int      @id @default(autoincrement())
+  title     String
+  module    String
+  desc      String
+  createdAt DateTime @default(now())
+}
+
+model ResolvedLog {
+  id         Int      @id @default(autoincrement())
+  issue      String
+  method     String
+  date       String
+  confidence String
+  createdAt  DateTime @default(now())
+}
